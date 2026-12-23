@@ -1,0 +1,303 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #061f18, #103c2b, #071b16);
+    font-family: Georgia, serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    color: #f5e8d0;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #e8d9c4;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.decoracao {
+    color: #e9c46a;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-top: 30px;
+    color: #e8d9c4;
+    font-size: 14px;
+}
+
+button {
+    background: #a51f32;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #c52c40;
+}
+
+.mensagem {
+    text-align: left;
+    margin-top: 30px;
+    line-height: 1.8;
+    color: #fff8ee;
+}
+
+.mensagem h2,
+.mensagem h3 {
+    text-align: center;
+    color: #f5dca8;
+    margin-bottom: 20px;
+}
+
+.mensagem p {
+    margin-bottom: 18px;
+}
+
+.escondida {
+    display: none;
+}
+
+
+/* ÁRVORE DE NATAL */
+
+.arvore {
+    position: relative;
+    width: 220px;
+    height: 270px;
+    margin: 20px auto 0;
+}
+
+.estrela {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffdf70;
+    font-size: 38px;
+    z-index: 5;
+    animation: brilhoEstrela 1.5s infinite alternate;
+    text-shadow: 0 0 15px #ffdf70;
+}
+
+.folha {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #176b3a;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.2));
+}
+
+.folha1 {
+    top: 42px;
+    border-left-width: 48px;
+    border-right-width: 48px;
+    border-bottom-width: 75px;
+}
+
+.folha2 {
+    top: 80px;
+    border-left-width: 70px;
+    border-right-width: 70px;
+    border-bottom-width: 95px;
+    border-bottom-color: #145b32;
+}
+
+.folha3 {
+    top: 125px;
+    border-left-width: 95px;
+    border-right-width: 95px;
+    border-bottom-width: 110px;
+    border-bottom-color: #104b2b;
+}
+
+.tronco {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 35px;
+    background: #75452b;
+    border-radius: 3px;
+}
+
+.luz {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    z-index: 4;
+    animation: piscar 1s infinite alternate;
+}
+
+.luz1 { top: 75px; left: 90px; background: #ff4545; }
+.luz2 { top: 115px; left: 125px; background: #ffe66d; animation-delay: .3s; }
+.luz3 { top: 145px; left: 65px; background: #ffffff; animation-delay: .6s; }
+.luz4 { top: 175px; left: 145px; background: #ff4545; animation-delay: .2s; }
+.luz5 { top: 195px; left: 95px; background: #ffe66d; animation-delay: .5s; }
+.luz6 { top: 220px; left: 45px; background: #ffffff; animation-delay: .8s; }
+.luz7 { top: 225px; left: 160px; background: #ff4545; animation-delay: .4s; }
+
+@keyframes piscar {
+    from {
+        opacity: .35;
+        box-shadow: 0 0 3px currentColor;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        box-shadow: 0 0 15px currentColor;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes brilhoEstrela {
+    from {
+        opacity: .6;
+        text-shadow: 0 0 5px #ffdf70;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 25px #ffdf70;
+    }
+}
+
+/* PRESENTES */
+
+.presentes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 35px;
+    margin: 5px 0 15px;
+}
+
+.presentes span {
+    animation: flutuar 2s ease-in-out infinite alternate;
+}
+
+.presentes span:nth-child(2) {
+    animation-delay: .5s;
+}
+
+@keyframes flutuar {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+}
+
+/* NEVE CAINDO */
+
+.neve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.floco {
+    position: absolute;
+    top: -15px;
+    color: white;
+    opacity: 0.8;
+    animation: cair linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes cair {
+    0% {
+        transform: translateY(-20px) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(110vh) translateX(35px);
+        opacity: 0.2;
+    }
+}
+
+/* ANIMAÇÃO DA MENSAGEM */
+
+.mensagem {
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(165, 31, 50, 0.3);
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 7px 25px rgba(197, 44, 64, 0.5);
+}
+
+.dedicatoria {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0 25px;
+    color: #f5dca8;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.dedicatoria span {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 9px 16px;
+    border: 1px solid rgba(245, 220, 168, 0.35);
+    border-radius: 20px;
+}
